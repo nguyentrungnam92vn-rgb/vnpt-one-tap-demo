@@ -54,12 +54,7 @@
               <button class="btn blue" type="submit">BẤM ĐỂ GỬI NGAY</button>
             </form>
             <a class="btn gray" href="/">← Quay lại màn hình chính</a>
-            """
-            self.send_page(body)
-            return
-
-        if self.path == "/huong-dan":
-            body = """
+            
             <h1>Hướng dẫn từng bước</h1>
             <div class="card">
               <div class="item"><b>Bước 1:</b> Chuẩn bị Căn cước công dân (CCCD).</div>
@@ -67,12 +62,7 @@
               <div class="item"><b>Bước 3:</b> Nhập tên rồi bấm <b>“Gửi ngay”</b>. Cán bộ sẽ xem và gọi lại hỗ trợ.</div>
             </div>
             <a class="btn gray" href="/">← Quay lại màn hình chính</a>
-            """
-            self.send_page(body)
-            return
-
-        if self.path == "/danh-sach":
-            items = "".join(
+            
                 f"<div class='item'><b>{html.escape(r['name'])}</b><br/>{html.escape(r['topic'])} — <i>Đang chờ hỗ trợ</i></div>"
                 for r in reversed(REQUESTS)
             ) or "<div class='item'>Chưa có yêu cầu nào.</div>"
@@ -81,11 +71,7 @@
             <p class="sub">Màn hình dành cho cán bộ xã / giáo viên xem nhanh.</p>
             <div class="card">{items}</div>
             <a class="btn gray" href="/">← Quay lại màn hình chính</a>
-            """
-            self.send_page(body)
-            return
-
-        body = """
+            
         <h1>Hỗ trợ số 1 Chạm</h1>
         <p class="sub">Bấm vào 1 nút lớn bên dưới để bắt đầu:</p>
         <a class="btn blue" href="/gui">1. Cần làm giấy tờ / Gửi yêu cầu</a>
@@ -100,14 +86,4 @@
             </div>
             <a class="btn orange" href="tel:0862518356">Gọi người hỗ trợ</a>
             <a class="btn gray" href="/">← Về màn hình chính</a>
-            """
-            self.send_page(body)
-
-    def log_message(self, format, *args):
-        return
-
-
-if __name__ == "__main__":
-    server = HTTPServer(("127.0.0.1", 8081), SimpleHandler)
-    print("Dang chay tai http://127.0.0.1:8081")
-    server.serve_forever()
+            
