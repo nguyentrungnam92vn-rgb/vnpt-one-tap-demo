@@ -1,39 +1,95 @@
- <!doctype html>
+<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hỗ trợ số 1 Chạm</title>
+  <title>Hỗ trợ số 1 Chạm - VNPT Demo</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; background: #f3f6fb; color: #111827; padding: 16px; }
     .wrap { max-width: 520px; margin: auto; }
     h1 { font-size: 24px; margin: 4px 0 8px; color: #0b57d0; }
     p.sub { font-size: 16px; margin: 0 0 18px; color: #374151; }
-    .btn {
-      display: block; width: 100%; box-sizing: border-box;
-      padding: 18px 16px; margin-bottom: 14px;
-      border-radius: 14px; border: 0;
-      font-size: 20px; font-weight: 700; text-align: center;
-      text-decoration: none; cursor: pointer;
-    }
+    .btn { display: block; width: 100%; box-sizing: border-box; padding: 18px 16px; margin-bottom: 14px; border-radius: 14px; border: 0; font-size: 20px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
     .blue { background: #0b57d0; color: #fff; }
     .green { background: #15803d; color: #fff; }
     .orange { background: #c2410c; color: #fff; }
     .gray { background: #e5e7eb; color: #111827; }
-    .card { background: #fff; padding: 18px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 14px; }
+    .card { background: #fff; padding: 18px; border-radius: 14px; margin-bottom: 14px; }
     label { display: block; font-size: 18px; font-weight: 600; margin-bottom: 6px; }
-    input, select {
-      width: 100%; box-sizing: border-box; font-size: 18px;
-      padding: 12px; margin-bottom: 14px; border-radius: 10px; border: 1px solid #cbd5e1;
-    }
-    .ok { background: #dcfce7; color: #166534; padding: 16px; border-radius: 12px; font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+    input, select { width: 100%; box-sizing: border-box; font-size: 18px; padding: 12px; margin-bottom: 14px; border-radius: 10px; border: 1px solid #cbd5e1; }
     .item { border-bottom: 1px solid #e5e7eb; padding: 10px 0; font-size: 17px; }
-    .item:last-child { border-bottom: 0; }
-  </style>
+    .hide { display: none; }
+    </style>
 </head>
 <body>
   <div class="wrap">
-    
+    <div id="home">
+      <h1>Hỗ trợ số 1 Chạm</h1>
+      <p class="sub">Demo chuyển giao UBND xã / Trường học — bấm trực tiếp trên trình duyệt.</p>
+      <button class="btn blue" onclick="show('form')">1. Cần làm giấy tờ / Gửi yêu cầu</button>
+      <button class="btn green" onclick="show('guide')">2. Xem hướng dẫn từng bước</button>
+      <a class="btn orange" href="tel:0862518356">3. Gọi người hỗ trợ trực tiếp</a>
+      <button class="btn gray" onclick="show('list')">Cán bộ xem danh sách</button>
+    </div>
+
+    <div id="form" class="hide">
+      <h1>Gửi yêu cầu nhanh</h1>
+      <div class="card">
+        <label>Họ tên</label>
+        <input id="name" placeholder="Ví dụ: Nguyễn Văn Bình" />
+        <label>Việc cần hỗ trợ</label>
+        <select id="topic">
+          <option>Xác nhận cư trú / giấy tờ</option>
+          <option>Đăng ký khai sinh</option>
+          <option>Chứng thực bản sao</option>
+          <option>Hỏi cách đóng học phí / xem điểm</option>
+        </select>
+        <button class="btn blue" onclick="saveReq()">BẤM ĐỂ GỬI NGAY</button>
+      </div>
+      <button class="btn gray" onclick="show('home')">← Quay lại màn hình chính</button>
+    </div>
+   <div id="guide" class="hide">
+      <h1>Hướng dẫn từng bước</h1>
+      <div class="card">
+        <div class="item"><b>Bước 1:</b> Chuẩn bị CCCD.</div>
+        <div class="item"><b>Bước 2:</b> Bấm “1. Cần làm giấy tờ / Gửi yêu cầu”.</div>
+        <div class="item"><b>Bước 3:</b> Nhập tên và gửi để cán bộ liên hệ.</div>
+      </div>
+      <button class="btn gray" onclick="show('home')">← Quay lại màn hình chính</button>
+    </div>
+
+    <div id="list" class="hide">
+      <h1>Danh sách chờ hỗ trợ</h1>
+      <div class="card" id="listBox"></div>
+      <button class="btn gray" onclick="show('home')">← Quay lại màn hình chính</button>
+    </div>
   </div>
+
+  <script>
+    const KEY = "vnpt_demo_reqs";
+    const getReqs = () => JSON.parse(localStorage.getItem(KEY) || "[]");
+    function show(id) {
+      ["home","form","guide","list"].forEach(k => document.getElementById(k).classList.toggle("hide", k !== id));
+      if (id === "list") renderList();
+    }
+    function saveReq() {
+      const name = document.getElementById("name").value.trim();
+      const topic = document.getElementById("topic").value;
+      if (!name) return alert("Vui lòng nhập họ tên.");
+      const arr = getReqs();
+      arr.unshift({ name, topic });
+     localStorage.setItem(KEY, JSON.stringify(arr));
+      document.getElementById("name").value = "";
+      alert("Đã gửi thành công cho " + name);
+      show("list");
+    }
+    function renderList() {
+      const arr = getReqs();
+      const box = document.getElementById("listBox");
+      box.innerHTML = arr.length
+        ? arr.map(r => `<div class="item"><b>${r.name}</b><br/>${r.topic}</div>`).join("")
+        : '<div class="item">Chưa có yêu cầu nào.</div>';
+    }
+  </script>
 </body>
 </html>
