@@ -1,4 +1,4 @@
- """<!doctype html>
+ <!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
@@ -36,20 +36,9 @@
     __BODY__
   </div>
 </body>
-</html>"""
+</html>
 
 
-class SimpleHandler(BaseHTTPRequestHandler):
-    def send_page(self, body):
-        content = BASE_HTML.replace("__BODY__", body).encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.end_headers()
-        self.wfile.write(content)
-
-    def do_GET(self):
-        if self.path == "/gui":
-            body = """
             <h1>Gửi yêu cầu nhanh</h1>
             <p class="sub">Điền tên và chọn việc cần làm. Không cần đăng nhập.</p>
             <form class="card" method="POST" action="/gui">
